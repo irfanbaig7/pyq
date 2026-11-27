@@ -17,6 +17,7 @@ a { color: inherit; }
 small { display: block; }
 
 .workspace { display: grid; grid-template-columns: 238px minmax(0, 1fr); min-height: 100dvh; }
+.workspace-main { min-width: 0; }
 .sidebar { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; background: #fff; border-right: 1px solid var(--line); padding: 28px 18px 20px; z-index: 2; }
 .brand { display: flex; align-items: center; gap: 10px; width: fit-content; margin: 0 7px 46px; font-size: 24px; letter-spacing: -.075em; }
 .brand > span { display: grid; place-items: center; width: 35px; height: 35px; border-radius: 11px; color: white; background: #5a47cd; }
@@ -136,5 +137,12 @@ main { max-width: 1370px; margin: auto; padding: 28px 34px 0; }
 }
 @media (max-width: 565px) {
   main, .topbar { padding-inline: 12px; }main { padding-top: 15px; }.topbar > div { gap: 6px; font-size: 13px; }.topbar .button { min-height: 36px; padding: 6px 9px; font-size: 13px; }.hero { padding: 22px 17px; min-height: 250px; }.hero h1 { font-size: clamp(33px, 9vw, 49px); }.hero p { font-size: 15px; max-width: 290px; }.hero-art { opacity: .27; right: -45px; top: 63%; transform: translateY(-50%) scale(.66); }.metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }.metric { padding: 11px; }.insight-grid, .explorer, .practice-layout { grid-template-columns: minmax(0, 1fr); }.analysis-heading h2, .section-title h2 { font-size: 20px; }.analysis-heading p { font-size: 13px; }.paper-picker { min-width: 0; max-width: 45%; }.paper-picker > svg { display: none; }.paper-picker select { font-size: 13px; }.question-navigation { max-height: 190px; }.question-detail, .practice-card { padding: 14px; }.workspace-footer { font-size: 12px; }
+}
+@media (max-width: 420px) {
+  .sidebar nav button { flex-direction: column; gap: 2px; line-height: 1.15; min-width: 0; }
+  .topbar > div { min-width: 0; flex-wrap: wrap; }
+  .topbar .button { flex: none; }
+  .analysis-heading > div { min-width: 0; overflow-wrap: anywhere; }
+  .workspace-footer span { text-align: right; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }

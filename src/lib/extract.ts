@@ -61,7 +61,7 @@ function extractMetadata(batches: z.infer<typeof extraction>[]) {
 }
 
 export async function analysePdf(bytes: ArrayBuffer, onProgress: (stage: "reading" | "analysing", progress: number, pages: number) => Promise<void>) {
-  const ai = new OpenAI({ timeout: 120_000, maxRetries: 1 });
+  const ai = new OpenAI({ timeout: 120_000, maxRetries: 0 });
   const pdf = await PDFDocument.load(bytes, { updateMetadata: false });
   const pages = pdf.getPageCount();
   if (!pages || pages > MAX_PAGES) throw new Error(`Papers must have 1–${MAX_PAGES} pages.`);

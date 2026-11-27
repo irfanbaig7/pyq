@@ -1,12 +1,14 @@
 import { createClient } from "@supabase/supabase-js";
 
+let browserDatabase: ReturnType<typeof createClient> | undefined;
+
 function required(value: string | undefined, name: string) {
   if (!value) throw new Error(`Missing configuration: ${name}`);
   return value;
 }
 
 export function createBrowserDatabase() {
-  return createClient(
+  return browserDatabase ??= createClient(
     required(process.env.NEXT_PUBLIC_SUPABASE_URL, "Supabase URL"),
     required(process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, "Supabase publishable key"),
   );
