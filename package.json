@@ -7,8 +7,8 @@
     "build": "next build",
     "start": "next start",
     "check": "tsc --noEmit",
-    "jobs:dev": "trigger.dev dev",
-    "jobs:deploy": "trigger.dev deploy"
+    "jobs:dev": "trigger dev",
+    "jobs:deploy": "trigger deploy"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.15",
