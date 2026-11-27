@@ -68,7 +68,6 @@ main { max-width: 1370px; margin: auto; padding: 28px 34px 0; }
 .art-chart i:nth-child(2) { height: 69%; }.art-chart i:nth-child(3) { height: 54%; }.art-chart i:nth-child(4) { height: 93%; background: #644ad1; }
 .art-float { position: absolute; top: 166px; left: 245px; display: grid; place-items: center; width: 41px; height: 41px; border-radius: 11px; background: #d3f7e1; color: #397c67; transform: rotate(-12deg); }
 .art-star { position: absolute; left: 242px; top: 29px; color: #e9dcff; }
-.demo-note { display: flex; align-items: center; gap: 7px; margin: 17px 0 0; font-size: 13px; color: #56488c; }
 .analysis-heading, .section-title { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 22px 0 13px; }
 .analysis-heading h2, .section-title h2 { font-size: 24px; line-height: 1.2; font-weight: 780; letter-spacing: -.045em; }
 .analysis-heading p, .page-heading p { color: var(--muted); margin-top: 5px; font-size: 15px; }

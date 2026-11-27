@@ -2,17 +2,16 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { createBrowserDatabase } from "@/lib/database";
-import { demoPapers } from "@/lib/demo";
 import { ACTIVE_STATUS, MAX_BYTES, PAPER_BUCKET, type Attempt, type Paper } from "@/lib/papers";
 
 export function useLibrary(configured: boolean) {
   const db = useMemo(() => configured ? createBrowserDatabase() : null, [configured]);
-  const [papers, setPapers] = useState<Paper[]>(configured ? [] : demoPapers);
+  const [papers, setPapers] = useState<Paper[]>([]);
   const [attempts, setAttempts] = useState<Attempt[]>([]);
   const [loading, setLoading] = useState(configured);
   const [error, setError] = useState("");
   const [uploading, setUploading] = useState(false);
-  const [id, select] = useState(configured ? "" : demoPapers[0].id);
+  const [id, select] = useState("");
 
   const request = useCallback(async <T,>(path = "", payload?: object): Promise<T> => {
     if (!db) throw new Error("Live uploads are available once processing is configured.");
@@ -127,10 +126,6 @@ export function useLibrary(configured: boolean) {
   }
 
   async function record(attempt: Attempt, option: number | null) {
-    if (!configured) {
-      setAttempts((current) => [attempt, ...current]);
-      return;
-    }
     await request("", { action: "attempt", id: attempt.questionId, seconds: attempt.seconds, option });
     setAttempts((current) => [attempt, ...current]);
   }

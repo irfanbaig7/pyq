@@ -75,7 +75,7 @@ export function Workspace({ configured }: { configured: boolean }) {
       </nav>
       <div className="sidebar-bottom">
         <button className="help-link" onClick={() => setDialog("help")}><CircleHelp size={18} /><span>Help & guide</span></button>
-        <div className="profile"><span>{configured ? "G" : "D"}</span><div><strong>{configured ? "Guest workspace" : "Demo workspace"}</strong><small>{configured ? "Private library" : "Illustrative papers"}</small></div></div>
+        <div className="profile"><span>G</span><div><strong>Guest workspace</strong><small>Private library</small></div></div>
       </div>
     </aside>
     <div className="workspace-main">
@@ -83,7 +83,7 @@ export function Workspace({ configured }: { configured: boolean }) {
       <main>
         {view === "Overview" && <Hero onUpload={() => setDialog("upload")} />}
         {view !== "Overview" && <div className="page-heading"><h1>{view}</h1><p>{view === "Paper library" ? "Manage your uploaded papers and open their analyses." : view === "Question explorer" ? "Find questions by topic and trace insights to the original paper." : "Work through original questions and track your speed and accuracy."}</p></div>}
-        {!configured && <div className="demo-note"><FlaskIcon /> Sample workspace using illustrative questions</div>}
+        {!configured && <div className="notice" role="status">Connect Supabase and the analysis worker to enable uploads.</div>}
         {error && <div className="notice" role="alert">{error}<button className="text-button" onClick={() => library.setError("")}>Dismiss</button></div>}
         {uploading && <div className="notice" role="status"><UploadCloud size={17} /> Uploading your PDF…</div>}
         {loading ? <div className="card empty-state" role="status"><Files size={26} /><h2>Loading your workspace…</h2></div>
@@ -109,7 +109,7 @@ export function Workspace({ configured }: { configured: boolean }) {
               </div> : !paper.questions ? <div className="card empty-state" role="status"><h2>Loading analysis…</h2></div>
                 : view === "Overview" ? <Overview papers={papers} paper={paper} openQuestions={openQuestions} />
                   : view === "Practice" ? <Practice key={paper.id} paper={paper} attempts={attempts} record={record} />
-                    : <Questions key={paper.id} paper={paper} papers={papers} topic={topic} setTopic={setTopic} questionId={questionId} selectQuestion={setQuestionId} request={request}
+                    : <Questions key={paper.id} paper={paper} topic={topic} setTopic={setTopic} questionId={questionId} selectQuestion={setQuestionId} request={request}
                       goToRelated={(id, question) => { select(id); setTopic(""); setQuestionId(question); }} />}
             </>}
         <footer className="workspace-footer"><Layers3 size={15} /> Papertrail <span>Previous year question workspace</span></footer>
@@ -122,7 +122,7 @@ export function Workspace({ configured }: { configured: boolean }) {
         <UploadCloud size={34} /><strong>Drop your PDF here</strong><p>Up to 20 MB · {MAX_PAGES} pages</p>
         <input type="file" accept=".pdf,application/pdf" hidden ref={fileInput} onChange={(event) => void upload(event.target.files?.[0])} />
         <Button onClick={() => fileInput.current?.click()}>Browse files</Button>
-      </div> : <div className="drop-zone"><FileText size={30} /><strong>Live processing requires setup</strong><p>You can explore the sample papers and try timed practice now.</p><Button onClick={() => { setDialog(null); setView("Paper library"); }}>Explore sample papers</Button></div>}
+      </div> : <div className="drop-zone"><FileText size={30} /><strong>Uploads need service setup</strong><p>Configure Supabase, Trigger.dev and OpenAI using the repository README, then restart the app.</p><Button onClick={() => setDialog(null)}>Close</Button></div>}
     </Modal>
     <Modal open={dialog === "help"} onChange={(open) => { if (!open) setDialog(null); }} title="How Papertrail works" description="From paper to practice in one workspace.">
       <ol className="guide"><li>Upload a digital or scanned PDF. The app reads it in the background.</li><li>Open an analysis to see topic weightage and jump to source questions.</li><li>Use timed practice to track your pace, accuracy and skipped questions.</li></ol>
@@ -133,8 +133,6 @@ export function Workspace({ configured }: { configured: boolean }) {
     </Modal>
   </div>;
 }
-
-function FlaskIcon() { return <Sparkles size={14} />; }
 
 function EmptyWorkspace({ onUpload }: { onUpload: () => void }) {
   return <div className="card empty-state"><BookOpen size={30} /><h2>Your workspace starts with a paper</h2><p>Upload a previous year PDF to see its analysis here.</p><Button onClick={onUpload}><UploadCloud size={17} /> Upload a paper</Button></div>;

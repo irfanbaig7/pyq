@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. Without service configuration, the workspace opens with clearly labelled illustrative questions. You can test the dashboard, filters, related questions and timed practice in this mode. Demo attempts reset on reload.
+Open `http://localhost:3000`. The workspace starts with an empty library. Configure the services below, then upload a real exam PDF to generate the first analysis.
 
 ## Enable live analysis
 

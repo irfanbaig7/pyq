@@ -7,15 +7,14 @@ import { PdfPage } from "./pdf-page";
 
 type Related = { id: string; paper_id: string; data: Question; exam: string | null; year: number | null };
 
-export function Questions({ paper, papers, topic, setTopic, questionId, selectQuestion, goToRelated, request }: {
-  paper: Paper; papers: Paper[]; topic: string; setTopic: (topic: string) => void;
+export function Questions({ paper, topic, setTopic, questionId, selectQuestion, goToRelated, request }: {
+  paper: Paper; topic: string; setTopic: (topic: string) => void;
   questionId: string; selectQuestion: (id: string) => void;
   goToRelated: (paperId: string, questionId: string) => void;
   request: <T>(path?: string, payload?: object) => Promise<T>;
 }) {
   const [search, setSearch] = useState("");
-  const [related, setRelated] = useState<Related[]>([]);
-  const [relatedError, setRelatedError] = useState(false);
+  const [related, setRelated] = useState<{ questionId: string; items: Related[]; failed: boolean }>();
   const [preview, setPreview] = useState(false);
   const questions = paper.questions ?? [];
   const term = search.trim().toLowerCase();
@@ -25,21 +24,18 @@ export function Questions({ paper, papers, topic, setTopic, questionId, selectQu
       .some((field) => field.toLowerCase().includes(term))));
   const question = filtered.find((item) => item.id === questionId) ?? filtered[0];
   const selected = question?.id;
-  const demo = paper.id.startsWith("demo-");
 
   useEffect(() => {
-    if (!selected || demo) return;
+    if (!selected) return;
     let active = true;
     request<Related[]>(`?related=${selected}`).then((data) => {
-      if (active) { setRelated(data); setRelatedError(false); }
-    }).catch(() => { if (active) { setRelated([]); setRelatedError(true); } });
+      if (active) setRelated({ questionId: selected, items: data, failed: false });
+    }).catch(() => { if (active) setRelated({ questionId: selected, items: [], failed: true }); });
     return () => { active = false; };
-  }, [selected, demo, request]);
+  }, [selected, request]);
 
-  const matches = demo && question
-    ? papers.flatMap((entry) => (entry.questions ?? []).filter((item) => item.id !== selected && item.theme === question.theme)
-      .map((item) => ({ id: item.id, paper_id: entry.id, data: item, exam: entry.exam, year: entry.year }))).slice(0, 5)
-    : related;
+  const result = related?.questionId === selected ? related : undefined;
+  const matches = result?.items ?? [];
 
   return <div className="explorer">
     <aside className="card question-list">
@@ -73,14 +69,14 @@ export function Questions({ paper, papers, topic, setTopic, questionId, selectQu
       <div className="source-preview">
         <h3><FileText size={17} /> Original source</h3>
         {paper.sourceUrl ? <a className="text-button" href={`${paper.sourceUrl}#page=${question.page}`} target="_blank" rel="noreferrer">Open PDF page {question.page} <ExternalLink size={15} /></a>
-          : <p>{demo ? "Illustrative question from the sample workspace." : "Source link unavailable. Refresh the workspace to renew it."}</p>}
+          : <p>Source link unavailable. Refresh the workspace to renew it.</p>}
         {paper.sourceUrl && <details onToggle={(event) => setPreview(event.currentTarget.open)}><summary>Preview PDF page</summary>{preview && <PdfPage key={question.page} url={paper.sourceUrl} page={question.page} />}</details>}
       </div>
       <div className="source-preview"><h3><BookOpen size={17} /> Related questions</h3>
         {matches.map((item) => <button key={item.id} className="related-link" onClick={() => { setSearch(""); goToRelated(item.paper_id, item.id); }}>
           <small>{[item.exam, item.year, `Q${item.data.number}`].filter(Boolean).join(" · ")}</small>{item.data.text}
         </button>)}
-        {!matches.length && <p>{relatedError ? "Related questions could not load." : "No close matches in your library yet."}</p>}
+        {!matches.length && <p>{!result ? "Finding related questions…" : result.failed ? "Related questions could not load." : "No close matches in your library yet."}</p>}
       </div>
     </article>}
   </div>;
